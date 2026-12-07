@@ -23,7 +23,7 @@
 <p class="eyebrow"><span aria-hidden="true">✦</span> NEGRÃO DE LIMA · GOIÂNIA</p>
 <h1 id="titulo">Sua beleza,<br><em>em nova luz.</em></h1>
 <p>Loiros, mechas e cor com Lucimar Pereira, na Toda Teen Espaço de Beleza.</p>
-<a class="pill primary" href="https://www.instagram.com/todateenespacodebeleza/">Agendar pelo Instagram <span aria-hidden="true">↗</span></a>
+<a class="pill primary" href="#agendar">Agendar um horário</a>
 </div>
 <div class="hero-cards">
 <a class="float tilt" href="#servicos"><span class="sigil" aria-hidden="true">✧</span><span><strong>Mechas &amp; cor</strong><small>Conheça os serviços</small></span></a>
@@ -48,8 +48,17 @@
 <p class="credit">Fotos de <a href="https://www.instagram.com/todateenespacodebeleza/">@todateenespacodebeleza</a>.</p>
 </section>
 <section id="agendar" class="contact" aria-labelledby="contato-titulo">
-<div><p class="eyebrow">NEGRÃO DE LIMA · GOIÂNIA</p><h2 id="contato-titulo">Vamos marcar <em>seu horário?</em></h2><p>Abra o perfil oficial, toque em Mensagem e conte o que você tem em mente.</p></div>
-<a class="pill primary" href="https://www.instagram.com/todateenespacodebeleza/">Agendar pelo Instagram <span aria-hidden="true">↗</span></a>
+<div><p class="eyebrow">AGENDA DE DEMONSTRAÇÃO</p><h2 id="contato-titulo">Escolha <em>seu horário.</em></h2><p id="agenda-aviso">Os horários são fictícios. As reservas de teste ficam salvas apenas neste navegador.</p><p>Para atendimento real, <a href="https://www.instagram.com/todateenespacodebeleza/">fale com o salão pelo Instagram</a>.</p></div>
+<div class="booking">
+<form id="agenda" aria-describedby="agenda-aviso">
+<label>Serviço<select name="servico" required><option value="">Selecione</option><option>Loiros e mechas</option><option>Correção de cor</option><option>Iluminação</option></select></label>
+<div class="booking-fields"><label>Data<input type="date" name="data" required></label><label>Horário em Goiânia<select name="horario" required disabled><option value="">Escolha a data</option></select></label></div>
+<button class="pill primary" type="submit" disabled>Confirmar reserva de teste</button>
+</form>
+<p id="agenda-status" role="status"></p>
+<section aria-labelledby="reservas-titulo" id="reservas" hidden><h3 id="reservas-titulo">Suas reservas de teste</h3><ul id="reservas-lista"></ul></section>
+<noscript>Ative o JavaScript para testar o agendamento.</noscript>
+</div>
 </section>
 </main>
 <footer class="shell footer"><a class="wordmark" href="#inicio">Toda<span>Teen</span><small>ESPAÇO DE BELEZA</small></a><a href="https://www.instagram.com/todateenespacodebeleza/">@todateenespacodebeleza</a></footer>
