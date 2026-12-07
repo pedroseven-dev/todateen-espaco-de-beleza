@@ -50,6 +50,13 @@ dialog.addEventListener('keydown', event => {
 dialog.addEventListener('close', () => opener?.focus());
 
 const bookingForm = document.querySelector('#agenda');
+const phone = bookingForm.elements.telefone;
+function validatePhone() {
+  const number = phone.value.replace(/[\s().-]/g, '');
+  const valid = /^(?:\+?55)?[1-9]\d(?:9\d{8}|[2-5]\d{7})$/.test(number);
+  phone.setCustomValidity(valid ? '' : 'Informe um telefone válido com DDD.');
+}
+phone.addEventListener('input', validatePhone);
 const bookingStatus = document.querySelector('#agenda-status');
 const bookingList = document.querySelector('#reservas-lista');
 const bookingSection = document.querySelector('#reservas');
@@ -104,7 +111,7 @@ function renderReservations() {
   for (const item of reservations) {
     const line = document.createElement('li');
     const summary = item.service + ' · ' + displayDate.format(new Date(item.day + 'T12:00:00Z')) + ' às ' + item.time;
-    line.textContent = summary;
+    line.textContent = item.cliente ? summary + ' · ' + item.cliente + ' · final ' + item.telefone.slice(-4) : summary;
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.className = 'pill outline';
@@ -138,12 +145,16 @@ dateInput.addEventListener('change', () => {
 });
 bookingForm.addEventListener('submit', event => {
   event.preventDefault();
+  validatePhone();
   refreshReservations();
   if (!timeInput.value || !bookingForm.reportValidity()) {
     bookingStatus.textContent = 'Selecione um horário disponível.';
     return;
   }
-  const reservation = { day: dateInput.value, time: timeInput.value, service: bookingForm.elements.servico.value };
+  const reservation = {
+    day: dateInput.value, time: timeInput.value, service: bookingForm.elements.servico.value,
+    cliente: bookingForm.elements.cliente.value.trim(), telefone: phone.value.replace(/\D/g, '')
+  };
   if (!saveReservations([...reservations, reservation])) return;
   bookingForm.reset();
   renderReservations();

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f0dacf">
 <title>Toda Teen · Espaço de Beleza em Goiânia</title>
 <link rel="stylesheet" href="style.css?v=2">
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -51,6 +51,8 @@
 <div><p class="eyebrow">AGENDA DE DEMONSTRAÇÃO</p><h2 id="contato-titulo">Escolha <em>seu horário.</em></h2><p id="agenda-aviso">Escolha um horário de hoje ou de uma data futura, no fuso de Goiânia. As reservas de teste ficam salvas neste navegador.</p><p>Para atendimento real, <a href="https://www.instagram.com/todateenespacodebeleza/">fale com o salão pelo Instagram</a>.</p></div>
 <div class="booking">
 <form id="agenda" aria-describedby="agenda-aviso">
+<label>Nome<input name="cliente" autocomplete="name" maxlength="100" required pattern=".*\S.*" title="Informe seu nome"></label>
+<label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" placeholder="(62) 99999-9999" maxlength="22" required></label>
 <label>Serviço<select name="servico" required><option value="">Selecione</option><option>Loiros e mechas</option><option>Correção de cor</option><option>Iluminação</option></select></label>
 <div class="booking-fields"><label>Data<input type="date" name="data" required></label><label>Horário em Goiânia<select name="horario" required disabled><option value="">Carregando horários</option></select></label></div>
 <button class="pill primary" type="submit" disabled>Confirmar reserva de teste</button>
