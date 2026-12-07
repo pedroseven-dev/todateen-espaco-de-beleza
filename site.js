@@ -152,8 +152,7 @@ bookingForm.addEventListener('submit', event => {
     return;
   }
   const reservation = {
-    day: dateInput.value, time: timeInput.value, service: bookingForm.elements.servico.value,
-    cliente: bookingForm.elements.cliente.value.trim(), telefone: phone.value.replace(/\D/g, '')
+    day: dateInput.value, time: timeInput.value, service: bookingForm.elements.servico.value
   };
   if (!saveReservations([...reservations, reservation])) return;
   bookingForm.reset();
