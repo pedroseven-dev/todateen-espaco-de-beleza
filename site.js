@@ -82,14 +82,12 @@ function saveReservations(next) {
 function updateSlots() {
   const now = new Date();
   const today = localDate.format(now);
-  const previousDay = dateInput.min;
   dateInput.min = today;
-  dateInput.max = today;
-  if (previousDay !== today) dateInput.value = today;
+  if (!dateInput.value) dateInput.value = today;
   const day = dateInput.value;
   const sunday = day && new Date(day + 'T12:00:00Z').getUTCDay() === 0;
-  const available = day === today && !sunday
-    ? slots.filter(time => time > localTime.format(now)
+  const available = day >= today && dateInput.validity.valid && !sunday
+    ? slots.filter(time => (day !== today || time > localTime.format(now))
       && !reservations.some(item => item.day === day && item.time === time))
     : [];
   const selected = timeInput.value;

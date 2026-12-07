@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f0dacf">
 <title>Toda Teen · Espaço de Beleza em Goiânia</title>
 <link rel="stylesheet" href="style.css?v=2">
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -48,11 +48,11 @@
 <p class="credit">Fotos de <a href="https://www.instagram.com/todateenespacodebeleza/">@todateenespacodebeleza</a>.</p>
 </section>
 <section id="agendar" class="contact" aria-labelledby="contato-titulo">
-<div><p class="eyebrow">AGENDA DE DEMONSTRAÇÃO</p><h2 id="contato-titulo">Escolha <em>seu horário.</em></h2><p id="agenda-aviso">A agenda aceita apenas horários de hoje que ainda não começaram, no fuso de Goiânia. As reservas de teste ficam salvas neste navegador.</p><p>Para atendimento real, <a href="https://www.instagram.com/todateenespacodebeleza/">fale com o salão pelo Instagram</a>.</p></div>
+<div><p class="eyebrow">AGENDA DE DEMONSTRAÇÃO</p><h2 id="contato-titulo">Escolha <em>seu horário.</em></h2><p id="agenda-aviso">Escolha um horário de hoje ou de uma data futura, no fuso de Goiânia. As reservas de teste ficam salvas neste navegador.</p><p>Para atendimento real, <a href="https://www.instagram.com/todateenespacodebeleza/">fale com o salão pelo Instagram</a>.</p></div>
 <div class="booking">
 <form id="agenda" aria-describedby="agenda-aviso">
 <label>Serviço<select name="servico" required><option value="">Selecione</option><option>Loiros e mechas</option><option>Correção de cor</option><option>Iluminação</option></select></label>
-<div class="booking-fields"><label>Data de hoje<input type="date" name="data" readonly></label><label>Horário em Goiânia<select name="horario" required disabled><option value="">Carregando horários</option></select></label></div>
+<div class="booking-fields"><label>Data<input type="date" name="data" required></label><label>Horário em Goiânia<select name="horario" required disabled><option value="">Carregando horários</option></select></label></div>
 <button class="pill primary" type="submit" disabled>Confirmar reserva de teste</button>
 </form>
 <p id="agenda-status" role="status"></p>
