@@ -144,7 +144,7 @@ h2 em { color: var(--accent); }
 .contact > div:first-child p + p { margin-top: 12px; }
 .booking { padding: clamp(8px, 2vw, 22px); background: var(--paper); color: var(--ink); border-radius: 12px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 18px; padding: 35px var(--gutter); border-top: 1px solid #decdbf; }
-.footer-social { display: flex; gap: 10px; }
+.footer-social { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .social-icon {
   display: grid;
   place-items: center;
@@ -213,3 +213,18 @@ dialog::backdrop { background: #281613d9; }
 @media (max-width: 700px) {
   .gallery-recent { grid-template-columns: repeat(2, minmax(0, 230px)); }
 }
+
+.team-access {
+  width: min(100% - 32px, 660px);
+  margin: clamp(28px, 12vh, 120px) auto;
+}
+.team-access-card {
+  margin-top: 30px;
+  padding: clamp(24px, 6vw, 55px);
+  border-radius: 16px;
+  background: var(--dark);
+  color: var(--cream);
+}
+.team-access-card h1 { margin: 0 0 20px; font-size: clamp(2.8rem, 8vw, 5rem); }
+.team-access-card p { margin-bottom: 24px; }
+.team-access-back { display: inline-block; margin-top: 18px; }
