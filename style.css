@@ -144,7 +144,18 @@ h2 em { color: var(--accent); }
 .contact > div:first-child p + p { margin-top: 12px; }
 .booking { padding: clamp(8px, 2vw, 22px); background: var(--paper); color: var(--ink); border-radius: 12px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 18px; padding: 35px var(--gutter); border-top: 1px solid #decdbf; }
-.footer > a:last-child { overflow-wrap: anywhere; }
+.footer-social { display: flex; gap: 10px; }
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #a57c70;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.social-icon:hover { background: var(--dark); color: var(--cream); }
+.social-icon svg { width: 23px; height: 23px; }
 
 dialog { width: min(640px, calc(100% - 20px)); max-height: 96dvh; overflow: auto; padding: 15px; border: 1px solid #d1a498; border-radius: 12px; background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: #281613d9; }
