@@ -6,6 +6,15 @@
 <meta name="description" content="Toda Teen Espaço de Beleza em Goiânia. Especialista em loiros, mechas, correção de cor e iluminação no Negrão de Lima.">
 <meta name="theme-color" content="#302016">
 <title>Toda Teen · Espaço de Beleza em Goiânia</title>
+<script>
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  window.addEventListener('pageshow', () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, { once: true });
+}
+</script>
 <link rel="stylesheet" href="style.css?v=6">
 <script src="site.js?v=14" defer></script>
 </head>
