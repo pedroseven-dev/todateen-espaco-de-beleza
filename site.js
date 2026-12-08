@@ -22,6 +22,7 @@ document.querySelectorAll('.tilt').forEach(card => addDepth(card, '--rx', '--ry'
 const photos = [...document.querySelectorAll('[data-photo]')];
 const dialog = document.querySelector('#foto');
 const enlarged = document.querySelector('#foto-ampliada');
+const publication = document.querySelector('#publicacao');
 let index = 0;
 let opener;
 function showPhoto(next) {
@@ -30,7 +31,8 @@ function showPhoto(next) {
   const image = link.querySelector('img');
   enlarged.src = image.src;
   enlarged.alt = image.alt;
-  document.querySelector('#publicacao').href = link.href;
+  publication.hidden = link.hasAttribute('data-local-photo');
+  if (!publication.hidden) publication.href = link.href;
   document.querySelector('#contador').textContent = 'Foto ' + (index + 1) + ' de ' + photos.length;
 }
 photos.forEach((photo, position) => photo.addEventListener('click', event => {
