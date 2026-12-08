@@ -16,7 +16,7 @@ function addDepth(element, xName, yName, amount, unit, tilt = false) {
   element.addEventListener('pointerleave', reset);
   motion.addEventListener('change', reset);
 }
-addDepth(hero, '--px', '--py', 20, 'px');
+addDepth(hero, '--px', '--py', 34, 'px');
 document.querySelectorAll('.tilt').forEach(card => addDepth(card, '--rx', '--ry', 12, 'deg', true));
 
 const photos = [...document.querySelectorAll('[data-photo]')];
@@ -55,7 +55,7 @@ dialog.addEventListener('close', () => opener?.focus());
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   if (preference.matches || !('IntersectionObserver' in window)) return;
   const elements = document.querySelectorAll(
-    '.section-head, .services .service, .gallery .gallery-card, #agendar > div, #localizacao > div:not(.section-head)'
+    '.intro, .section-head, .services .service, #agendar > div, #localizacao > div:not(.section-head)'
   );
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -63,7 +63,7 @@ dialog.addEventListener('close', () => opener?.focus());
       const el = entry.target;
       observer.unobserve(el);
       if (preference.matches || typeof el.animate !== 'function' || el.contains(document.activeElement)) return;
-      const cards = el.matches('.service, .gallery-card');
+      const cards = el.matches('.service');
       const order = cards ? Array.from(el.parentElement.children).indexOf(el) : 0;
       el.animate(
         [{opacity: 0, translate: '0 22px'}, {opacity: 1, translate: '0 0'}],
