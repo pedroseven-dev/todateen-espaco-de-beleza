@@ -48,3 +48,34 @@ dialog.addEventListener('keydown', event => {
   showPhoto(index + (event.key === 'ArrowRight' ? 1 : -1));
 });
 dialog.addEventListener('close', () => opener?.focus());
+
+
+// Animações de entrada ao rolar, independentes do efeito 3D.
+(function initScrollReveal() {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  if (preference.matches || !('IntersectionObserver' in window)) return;
+  const elements = document.querySelectorAll(
+    '.section-head, .services .service, .gallery .gallery-card, #agendar > div, #localizacao > div:not(.section-head)'
+  );
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+      if (preference.matches || typeof el.animate !== 'function' || el.contains(document.activeElement)) return;
+      const cards = el.matches('.service, .gallery-card');
+      const order = cards ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      el.animate(
+        [{opacity: 0, translate: '0 22px'}, {opacity: 1, translate: '0 0'}],
+        {duration: 650, delay: Math.min(order, 3) * 95, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}
+      );
+    });
+  }, {threshold: 0, rootMargin: '0px 0px -25px 0px'});
+  elements.forEach(el => observer.observe(el));
+  preference.addEventListener('change', () => {
+    if (preference.matches) {
+      observer.disconnect();
+      elements.forEach(el => el.getAnimations?.().forEach(a => a.cancel()));
+    }
+  });
+})();
