@@ -31,7 +31,9 @@ function showPhoto(next) {
   const image = link.querySelector('img');
   enlarged.src = image.src;
   enlarged.alt = image.alt;
-  publication.hidden = link.hasAttribute('data-local-photo');
+  const localPhoto = link.hasAttribute('data-local-photo');
+  enlarged.classList.toggle('photo-original-size', localPhoto);
+  publication.hidden = localPhoto;
   if (!publication.hidden) publication.href = link.href;
   document.querySelector('#contador').textContent = 'Foto ' + (index + 1) + ' de ' + photos.length;
 }
